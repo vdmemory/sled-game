@@ -377,7 +377,10 @@ function Track:buildSegment(i: number)
 			local plate = part("Part", {
 				Name = "Ramp",
 				Size = Vector3.new(W, 0.4, pad),
-				CFrame = cf * CFrame.new(0, -0.18, -(len - pad / 2)),
+				-- развёрнута на 180°, как клин Props.ramp: SledController берёт «вперёд» у Ramp как −LookVector
+				-- (TRACK_PARTS.Ramp = −1). Без разворота на плите «вперёд» = назад — сани отбрасывало вниз по
+				-- подъёму с подбросом (баг владельца 2026-12-04). Брусок симметричен — форма та же.
+				CFrame = cf * CFrame.new(0, -0.18, -(len - pad / 2)) * CFrame.Angles(0, math.pi, 0),
 				Material = Enum.Material.Snow,
 				Color = Sections.floorColor(self.theme),
 			}, m)

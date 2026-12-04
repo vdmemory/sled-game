@@ -150,7 +150,7 @@ python3 scripts/arch_lint.py || warn "arch_lint не запустился"
 if [ "$STANDS" -eq 1 ]; then
   echo "== стенды (scripts/stand)"
   if need luau && command -v python3 >/dev/null; then
-    for s in daily_tasks weekly_quest sled_fp track_forks; do
+    for s in daily_tasks weekly_quest sled_fp track_forks ramp_dir; do
       T0=$(date +%s)
       if OUT="$(python3 scripts/stand/run.py "scripts/stand/$s.luau" 2>&1)"; then
         echo "  $s: OK ($(( $(date +%s) - T0 )) с) — $(printf '%s\n' "$OUT" | grep -v '^$' | tail -n 1)"

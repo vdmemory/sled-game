@@ -52,6 +52,8 @@ local onTouched = Contacts.onTouched
 
 -- Направление «вниз по трассе». Трасса петляет, поэтому берём его из куска трассы под санками
 -- (у кусков Floor/Bank ось -Z смотрит вдоль трассы, у трамплина — наоборот).
+-- Направление «вперёд» по детали под санями: LookVector × знак. Ramp = −1 — любая деталь «Ramp» (клин
+-- Props.ramp, плита гребня Track) ставится развёрнутой на 180° (её LookVector смотрит назад по трассе).
 local TRACK_PARTS = { Floor = 1, Bank = 1, Ramp = -1 }
 local function updateForward(ground: BasePart)
 	local sign = TRACK_PARTS[ground.Name]
