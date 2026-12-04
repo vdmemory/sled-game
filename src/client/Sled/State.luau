@@ -23,6 +23,7 @@ local State = {
 	airborne = false,
 	lastObstacle = 0,
 	lastBoost = 0,
+	lastBump = 0, -- удар о край трассы (#76, тег Bump)
 	-- Прыжок с земли: jumpQueued — нажали кнопку (съедается в ближайшем кадре на земле),
 	-- jumping — после подброса считаем себя «в воздухе», пока центр саней выше JUMP_GROUND_DIST
 	jumpQueued = false,

@@ -67,6 +67,7 @@ GitHub Actions публикует его в Roblox через Open Cloud.
 | `shared/Track/Sections` | 252 | профили сечений (чаша #74, жёлоб, дорога, озеро), цвета снега, `sidePoint`, поперечное сечение куска |
 | `shared/Track/Dress` | 350 | оформление миров вдоль трассы и разметка на ней |
 | `shared/Track/Items` | 213 | монеты, гемы, магнит, бонусы, кристалл, `tagObstacle` |
+| `shared/Track/Border` | 116 | естественная граница (#76): `wants(seg, prof, visLen)` — снежный кусок чаши без тоннеля/жёлоба; `build` — вал мира + камни/ёлки (свой Random) и невидимая зона `Bump` (тег, атрибут `Side`) наверху второго пояса → клиент `Sled/Contacts`: сброс скорости и толчок к центру |
 | `shared/Track/Valley` | 159 | гребень над долиной: `build` — обрыв, дно, островки по миру; `prune` — убрать декор обочины над обрывом; участки помечает `Profile` (`seg.valley`) |
 | `shared/Track/Milestones` | 96 | рубежи дистанции (#61, `Config.MILESTONES`): `at` — рубежи на куске, `isBig`, `build` — арка-декор «N м» (модель `Milestone`, атрибут `Meters`; без коллизий и Random, отпечаток раскладки не меняется); награду считает `server/Runs` (`milestoneCheck` по `run.distance`) |
 | `shared/Track/Stairs` | 171 | трамплин-лестница (#43): `plan` — ступени, длины кусков, дуги монет (баллистика `Islands` со своим трамплином), `build` — трамплин с окном скорости, флажки, монеты, x2; `bonusAt` — гем/кристалл в дуге; куски `stair`/`stairLand` ставит `Profile` |

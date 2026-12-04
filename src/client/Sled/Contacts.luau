@@ -345,6 +345,20 @@ local function onTouched(hit: BasePart)
 			return
 		end
 		crash()
+	elseif CollectionService:HasTag(hit, "Bump") then
+		-- удар о естественный край трассы (#76, Track/Border): не авария — скорость падает, сани
+		-- отталкивает к центру; без события на сервер (как столкновение с сугробом)
+		if st.crashed or not st.started or now - st.lastBump < Config.BORDER.BUMP_COOLDOWN then
+			return
+		end
+		st.lastBump = now
+		local side = hit:GetAttribute("Side")
+		st.speed *= keep(Config.BORDER.BUMP_SLOW)
+		if typeof(side) == "number" then
+			st.lateral = -side * Config.steerSpeed(st.speed) * Config.BORDER.BUMP_PUSH
+		end
+		shake(0.25, 0.25)
+		sfx:Fire("land")
 	elseif CollectionService:HasTag(hit, "Boost") then
 		-- повтор касания той же полосы гасим 0.4 с; другое кольцо-ускоритель ледяного тоннеля (#44)
 		-- идёт раньше — засчитываем (сервер считает каждую полосу/кольцо один раз, server/Pickups)
@@ -452,7 +466,7 @@ end
 -- Подстраховка к Touched: машины и кабинки двигаются кадрами (CFrame), касание может не прийти
 if st.started and not st.crashed then
 	for _, p in workspace:GetPartBoundsInBox(s.CFrame * CFrame.new(0, 1.5, 0), Vector3.new(6, 4, 7), overlapParams) do
-		if CollectionService:HasTag(p, "Obstacle") then
+		if CollectionService:HasTag(p, "Obstacle") or CollectionService:HasTag(p, "Bump") then
 			onTouched(p)
 			break
 		end
