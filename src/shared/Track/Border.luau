@@ -77,12 +77,13 @@ function Border.build(theme: number, seg, cf: CFrame, visLen: number, prof, pare
 		if seg.valley == side or seg.valley == 2 or seg.open == side then
 			continue -- долина (#65) и развилка к мосту (#42) — свой край
 		end
-		-- сплошной вал: лежачий «цилиндр-сугроб», виден над полкой на RIDGE_H
+		-- сплошной вал: лежачий «цилиндр-сугроб» (круглый: диаметр Roblox-цилиндра = min(Y, Z)), виден над
+		-- полкой на RIDGE_H — выше края второго пояса с камеры в чаше
 		local d = cfg.RIDGE_D
 		deco({
 			Name = "BorderRidge",
 			Shape = Enum.PartType.Cylinder,
-			Size = Vector3.new(len, d, d * 1.6),
+			Size = Vector3.new(len, d, d),
 			CFrame = cf * CFrame.new(side * (out + cfg.RIDGE_X), top + cfg.RIDGE_H - d / 2, -visLen / 2) * CFrame.Angles(0, math.rad(90), 0),
 			Material = look.mat,
 			Color = Meshes.vary(look.col, p0, 0.03),
