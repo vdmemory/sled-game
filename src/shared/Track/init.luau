@@ -25,6 +25,7 @@ local Milestones = require(script.Milestones)
 local Stairs = require(script.Stairs)
 local IceTunnel = require(script.IceTunnel)
 local Fork = require(script.Fork)
+local Border = require(script.Border)
 
 local part, deco = Props.part, Props.deco
 local W = Sections.W
@@ -236,6 +237,10 @@ function Track:buildSegment(i: number)
 	end
 	if seg.valley and not special and visLen > 0 then
 		Valley.build(self.theme, seg, cf, visLen, prof, m)
+	end
+	-- Естественная граница (#76): вал мира за краем чаши + мягкий удар о край (Track/Border, свой Random)
+	if not special and Border.wants(seg, prof, visLen) then
+		Border.build(self.theme, seg, cf, visLen, prof, m)
 	end
 	-- Заборчик (#70): на кромке обрыва долины — всегда, вдоль снежных прямых — каждый FENCE_EVERY-й
 	-- кусок (по номеру, без Random); не в тоннеле, не в жёлобе, не в городе
